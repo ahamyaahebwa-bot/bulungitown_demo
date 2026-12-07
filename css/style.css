@@ -1,0 +1,1022 @@
+/* ============================================================
+   COLOURS (change the theme here)
+   ============================================================ */
+
+:root {
+    --blue: #2158d6;
+    --navy: #0a2463;
+    --sky: #e6f0ff;
+    --sun: #ffc93c;
+    --sun2: #fff3c9;
+    --ink: #14213d;
+    --r: 22px;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* ============================================================
+   BASE: reset, page, text
+   ============================================================ */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Nunito, Arial, sans-serif;
+    color: var(--ink);
+    background: #fff;
+    line-height: 1.55;
+    padding-bottom: 96px;
+}
+
+h1,
+h2,
+h3,
+.logo b {
+    font-family: Fredoka, "Bahnschrift Semibold", Arial, sans-serif;
+    font-weight: 600;
+    line-height: 1.1;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* ============================================================
+   LAYOUT: centred content width
+   ============================================================ */
+
+.wrap {
+    width: min(1100px, 90%);
+    margin: auto;
+}
+
+/* ============================================================
+   SPLASH SCREEN
+   ============================================================ */
+
+.splash {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    background: #fff;
+    display: none;
+    place-content: center;
+    justify-items: center;
+    gap: 6px;
+    transition: opacity .7s, visibility .7s;
+}
+
+.splash-on .splash {
+    display: grid;
+}
+
+.splash img {
+    width: 170px;
+    animation: pop .9s both;
+}
+
+.splash p {
+    color: var(--blue);
+    font-weight: 700;
+    letter-spacing: 2px;
+    animation: pop .8s .4s both;
+}
+
+.splash.off {
+    opacity: 0;
+    visibility: hidden;
+}
+
+@keyframes pop {
+    from {
+        opacity: 0;
+        transform: scale(.8);
+    }
+
+}
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+
+.top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 5%;
+    background: #fff;
+    position: relative;
+    z-index: 5;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo img {
+    width: 54px;
+    height: 54px;
+    object-fit: contain;
+}
+
+.logo b {
+    font-size: 1.3rem;
+    color: var(--navy);
+}
+
+.pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--sky);
+    color: var(--navy);
+    padding: 8px 16px;
+    border-radius: 40px;
+    font-weight: 800;
+    font-size: .9rem;
+}
+
+/* ============================================================
+   GLASS BOTTOM NAVIGATION
+   ============================================================ */
+
+.nav {
+    position: fixed;
+    bottom: 16px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: min(92%, 460px);
+    display: flex;
+    padding: 6px;
+    z-index: 1000;
+    background: rgba(255, 255, 255, .6);
+    backdrop-filter: blur(18px) saturate(180%);
+    -webkit-backdrop-filter: blur(18px) saturate(180%);
+    border: 2px solid rgba(255, 255, 255, .7);
+    border-radius: 40px;
+    box-shadow: 0 8px 30px rgba(10, 36, 99, .28);
+    transition: background .3s;
+}
+
+.nav a {
+    position: relative;
+    z-index: 1;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px 0;
+    font-size: .75rem;
+    font-weight: 700;
+    color: #5b6b8c;
+    transition: color .3s;
+}
+
+.nav a.on {
+    color: var(--navy);
+}
+
+.nav svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.nav i {
+    position: absolute;
+    top: 6px;
+    bottom: 6px;
+    left: 0;
+    width: 0;
+    border-radius: 30px;
+    background: var(--sun);
+    transition: transform .45s cubic-bezier(.34, 1.3, .5, 1), width .45s;
+    z-index: 0;
+}
+
+.nav.ftm {
+    background: rgba(10, 36, 99, .7);
+}
+
+.nav.ftm a {
+    color: #c8d6ff;
+}
+
+.nav.ftm a.on {
+    color: var(--navy);
+}
+
+.nav.js i {
+    opacity: 1;
+}
+
+.nav:not(.js) a.on {
+    background: var(--sun);
+    border-radius: 30px;
+}
+
+/* ============================================================
+   HERO (home page top)
+   ============================================================ */
+
+.hero {
+    background: var(--blue);
+    color: #fff;
+    padding: 40px 0 0;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero .wrap {
+    display: grid;
+    grid-template-columns: 1.1fr .9fr;
+    gap: 30px;
+    align-items: center;
+}
+
+.hero small {
+    display: inline-block;
+    background: var(--sun);
+    color: var(--navy);
+    font-weight: 800;
+    padding: 6px 16px;
+    border-radius: 30px;
+    margin-bottom: 16px;
+}
+
+.hero h1 {
+    font-size: clamp(2.8rem, 8vw, 5.4rem);
+    letter-spacing: -1px;
+}
+
+.hero h1 em {
+    font-style: normal;
+    color: var(--sun);
+}
+
+.hero p {
+    max-width: 480px;
+    margin: 16px 0 24px;
+    font-size: 1.1rem;
+    opacity: .93;
+}
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+
+.btn {
+    display: inline-block;
+    padding: 12px 26px;
+    border-radius: 40px;
+    font-weight: 800;
+    border: 0;
+    cursor: pointer;
+    font: inherit;
+    font-weight: 800;
+    transition: transform .2s;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(.96);
+}
+
+.y {
+    background: var(--sun);
+    color: var(--navy);
+}
+
+.w {
+    background: #fff;
+    color: var(--blue);
+}
+
+.b {
+    background: var(--blue);
+    color: #fff;
+}
+
+/* ============================================================
+   HERO PHOTO BLOBS
+   ============================================================ */
+
+.blobs {
+    position: relative;
+    height: 420px;
+}
+
+.blobs img {
+    position: absolute;
+    object-fit: cover;
+    border: 6px solid #fff;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, .25);
+}
+
+.blobs img:nth-child(1) {
+    width: 55%;
+    height: 78%;
+    left: 0;
+    top: 6%;
+    border-radius: 62% 38% 55% 45%/50% 55% 45% 50%;
+    animation: fl 6s ease-in-out infinite;
+}
+
+.blobs img:nth-child(2) {
+    width: 48%;
+    height: 60%;
+    right: 0;
+    top: 0;
+    border-radius: 45% 55% 40% 60%/55% 45% 55% 45%;
+    border-color: var(--sun);
+    animation: fl 7s -2s ease-in-out infinite;
+}
+
+.blobs img:nth-child(3) {
+    width: 44%;
+    height: 48%;
+    right: 6%;
+    bottom: 6%;
+    border-radius: 55% 45% 60% 40%/45% 60% 40% 55%;
+    animation: fl 8s -4s ease-in-out infinite;
+}
+
+@keyframes fl {
+    50% {
+        transform: translateY(-14px) rotate(2deg);
+    }
+
+}
+
+/* ============================================================
+   WAVE DIVIDERS
+   ============================================================ */
+
+.wave {
+    display: block;
+    width: 100%;
+    height: 70px;
+    margin-bottom: -1px;
+}
+
+/* ============================================================
+   SECTIONS AND HEADINGS
+   ============================================================ */
+
+.sec {
+    padding: 30px 0 0;
+}
+
+.sec>[data-wave] {
+    margin-top: 34px;
+}
+
+.navy.sec {
+    padding-bottom: 50px;
+}
+
+.sky {
+    background: var(--sky);
+}
+
+.navy {
+    background: var(--navy);
+    color: #fff;
+}
+
+.sunbg {
+    background: var(--sun2);
+}
+
+.head {
+    text-align: center;
+    max-width: 640px;
+    margin: 0 auto 34px;
+}
+
+.head h2 {
+    font-size: clamp(2rem, 5vw, 3.2rem);
+    color: var(--navy);
+}
+
+.navy .head h2 {
+    color: #fff;
+}
+
+.head p {
+    margin-top: 10px;
+}
+
+/* ============================================================
+   CARDS
+   ============================================================ */
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.card {
+    background: #fff;
+    border-radius: var(--r);
+    overflow: hidden;
+    box-shadow: 0 6px 22px rgba(10, 36, 99, .1);
+}
+
+/* ============================================================
+   OVERVIEW OF SERVICES
+   ============================================================ */
+
+.svc {
+    padding: 26px;
+    text-align: center;
+}
+
+.svc span {
+    display: grid;
+    place-content: center;
+    width: 76px;
+    height: 76px;
+    margin: 0 auto 12px;
+    border-radius: 50% 45% 55% 50%;
+    background: var(--sun);
+    font-size: 2.2rem;
+}
+
+.svc:nth-child(2) span {
+    background: var(--blue);
+}
+
+.svc:nth-child(3) span {
+    background: var(--sky);
+}
+
+.svc h3 {
+    color: var(--navy);
+    margin-bottom: 6px;
+}
+
+.game img {
+    height: 210px;
+    width: 100%;
+    object-fit: cover;
+}
+
+.game div {
+    padding: 16px;
+    position: relative;
+}
+
+.game h3 {
+    color: var(--navy);
+}
+
+.game p {
+    font-size: .9rem;
+    color: #4a5878;
+}
+
+.tag {
+    position: absolute;
+    right: 14px;
+    top: -18px;
+    background: var(--sun);
+    color: var(--navy);
+    font-weight: 800;
+    padding: 6px 14px;
+    border-radius: 30px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, .15);
+}
+
+.st {
+    display: inline-block;
+    font-size: .75rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 20px;
+    background: #d7f5df;
+    color: #17692e;
+    margin-top: 6px;
+}
+
+.st.m {
+    background: #ffe3e0;
+    color: #b3261e;
+}
+
+/* ============================================================
+   PHOTO + TEXT SECTIONS (food, kids)
+   ============================================================ */
+
+.split {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 34px;
+    align-items: center;
+}
+
+.split img {
+    border-radius: var(--r);
+    height: 360px;
+    width: 100%;
+    object-fit: cover;
+    border: 6px solid var(--sun);
+}
+
+.split h2 {
+    font-size: clamp(2rem, 5vw, 3rem);
+    margin-bottom: 10px;
+}
+
+.split p {
+    margin-bottom: 16px;
+}
+
+.chips {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin: 14px 0 20px;
+}
+
+.chips span {
+    background: #fff;
+    color: var(--navy);
+    padding: 6px 16px;
+    border-radius: 30px;
+    font-weight: 800;
+    box-shadow: 0 3px 8px rgba(0, 0, 0, .1);
+}
+
+/* ============================================================
+   PARTY BOOKING FORM
+   ============================================================ */
+
+form.f {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    max-width: 640px;
+    margin: auto;
+    background: #fff;
+    padding: 26px;
+    border-radius: var(--r);
+    box-shadow: 0 6px 22px rgba(10, 36, 99, .12);
+}
+
+.f label {
+    display: grid;
+    gap: 4px;
+    font-weight: 800;
+    font-size: .9rem;
+    color: var(--navy);
+}
+
+.f .full {
+    grid-column: 1/-1;
+}
+
+.f input,
+.f select {
+    padding: 12px;
+    border: 2px solid #d3def5;
+    border-radius: 14px;
+    font: inherit;
+    background: #fff;
+}
+
+.f input:focus,
+.f select:focus {
+    outline: 0;
+    border-color: var(--blue);
+}
+
+/* ============================================================
+   PAYMENTS
+   ============================================================ */
+
+.pay {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    justify-content: center;
+}
+
+.pay div {
+    background: rgba(255, 255, 255, .12);
+    padding: 16px 26px;
+    border-radius: var(--r);
+    font-weight: 800;
+    text-align: center;
+}
+
+.pay b {
+    display: block;
+    font-size: 1.8rem;
+}
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+
+.foot {
+    background: var(--navy);
+    color: #fff;
+    padding: 20px 0 30px;
+}
+
+.fg {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 24px;
+}
+
+.foot h3 {
+    color: var(--sun);
+    margin-bottom: 8px;
+}
+
+.foot p,
+.foot a {
+    display: block;
+    color: #c8d6ff;
+    margin: 3px 0;
+}
+
+.foot img {
+    width: 90px;
+    background: #fff;
+    border-radius: 16px;
+    margin-bottom: 8px;
+}
+
+.copy {
+    text-align: center;
+    margin-top: 24px;
+    opacity: .7;
+    font-size: .85rem;
+}
+
+/* ============================================================
+   TOKENS PAGE
+   ============================================================ */
+
+.bal {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    background: var(--navy);
+    color: #fff;
+    padding: 20px 26px;
+    border-radius: var(--r);
+    margin-bottom: 26px;
+}
+
+.bal b {
+    font-family: Fredoka, sans-serif;
+    font-size: 2.4rem;
+    color: var(--sun);
+}
+
+.tk {
+    padding: 22px;
+    text-align: center;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: .2s;
+}
+
+.tk:hover {
+    border-color: var(--sun);
+    transform: translateY(-4px);
+}
+
+.tk h3 {
+    color: var(--navy);
+    font-size: 1.15rem;
+}
+
+.tk .n {
+    font-family: Fredoka, sans-serif;
+    font-size: 2.6rem;
+    color: var(--blue);
+}
+
+.tk .p {
+    font-weight: 800;
+    margin: 6px 0 12px;
+}
+
+.tk.best {
+    background: var(--sun2);
+    border-color: var(--sun);
+}
+
+/* ============================================================
+   POP-UP WINDOW
+   ============================================================ */
+
+.modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(10, 36, 99, .6);
+    display: none;
+    place-items: center;
+    z-index: 2000;
+    padding: 20px;
+}
+
+.modal.show {
+    display: grid;
+}
+
+.mb {
+    background: #fff;
+    border-radius: var(--r);
+    padding: 28px;
+    width: min(420px, 100%);
+    text-align: center;
+    animation: pop .3s both;
+}
+
+.mb h3 {
+    color: var(--navy);
+    font-size: 1.5rem;
+    margin-bottom: 8px;
+}
+
+.mb .btn {
+    margin: 14px 5px 0;
+}
+
+/* ============================================================
+   RESTAURANT PAGE
+   ============================================================ */
+
+.search {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.search input {
+    flex: 1;
+    padding: 14px 20px;
+    border-radius: 40px;
+    border: 0;
+    background: #fff;
+    font: inherit;
+    box-shadow: 0 3px 10px rgba(10, 36, 99, .12);
+}
+
+.cats {
+    display: flex;
+    gap: 14px;
+    overflow-x: auto;
+    padding: 4px 2px 14px;
+}
+
+.cat {
+    flex: none;
+    width: 78px;
+    text-align: center;
+    font-weight: 800;
+    font-size: .8rem;
+    cursor: pointer;
+    color: var(--navy);
+}
+
+.cat s {
+    display: grid;
+    place-content: center;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 4px;
+    border-radius: 50%;
+    background: #fff;
+    font-size: 1.8rem;
+    text-decoration: none;
+    box-shadow: 0 3px 10px rgba(10, 36, 99, .12);
+}
+
+.cat.on s {
+    background: var(--sun);
+}
+
+.mi {
+    display: flex;
+    gap: 14px;
+    align-items: center;
+    padding: 14px;
+}
+
+.mi s {
+    flex: none;
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+    background: var(--sky);
+    display: grid;
+    place-content: center;
+    font-size: 2rem;
+    text-decoration: none;
+}
+
+.mi div {
+    flex: 1;
+}
+
+.mi h3 {
+    font-size: 1.05rem;
+    color: var(--navy);
+}
+
+.mi p {
+    font-size: .85rem;
+    font-weight: 800;
+    color: var(--blue);
+}
+
+.q {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.q button {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 0;
+    background: var(--sun);
+    color: var(--navy);
+    font-size: 1.2rem;
+    font-weight: 800;
+    cursor: pointer;
+}
+
+.q button:first-child {
+    background: var(--sky);
+}
+
+/* ============================================================
+   FLOATING CART BUTTON
+   ============================================================ */
+
+.cart {
+    position: fixed;
+    right: 18px;
+    bottom: 92px;
+    z-index: 1001;
+    background: var(--blue);
+    color: #fff;
+    border: 0;
+    border-radius: 40px;
+    padding: 14px 22px;
+    font: inherit;
+    font-weight: 800;
+    box-shadow: 0 8px 22px rgba(10, 36, 99, .35);
+    cursor: pointer;
+    display: none;
+}
+
+.cart.show {
+    display: block;
+}
+
+.ci {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    text-align: left;
+    padding: 6px 0;
+    border-bottom: 1px solid #e1e9fb;
+}
+
+/* ============================================================
+   TOAST MESSAGE
+   ============================================================ */
+
+.toast {
+    position: fixed;
+    top: 16px;
+    left: 50%;
+    transform: translate(-50%, -90px);
+    background: var(--navy);
+    color: #fff;
+    padding: 12px 22px;
+    border-radius: 30px;
+    z-index: 3000;
+    font-weight: 800;
+    transition: transform .4s;
+}
+
+.toast.show {
+    transform: translate(-50%, 0);
+}
+
+/* ============================================================
+   PAGE HEADER (Tokens and Restaurant)
+   ============================================================ */
+
+.page {
+    background: var(--blue);
+    color: #fff;
+    padding: 26px 0 0;
+}
+
+.page h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+.page p {
+    margin: 8px 0 6px;
+}
+
+/* ============================================================
+   PHONES AND SMALL SCREENS
+   ============================================================ */
+
+@media(max-width:760px) {
+    .hero .wrap,
+    .split {
+        grid-template-columns: 1fr;
+    }
+
+    .blobs {
+        height: 300px;
+    }
+
+    .split img {
+        height: 240px;
+    }
+
+    form.f {
+        grid-template-columns: 1fr;
+    }
+
+    .cart {
+        bottom: 96px;
+    }
+
+}
+
+/* ============================================================
+   REDUCED MOTION (accessibility)
+   ============================================================ */
+
+@media(prefers-reduced-motion:reduce) {
+    * {
+        animation: none!important;
+        transition: none!important;
+    }
+
+}
+
+.nav i {
+    opacity: 0;
+}
+
+/* ============================================================
+   NO-FLICKER LOADING (waves, page fade-in)
+   ============================================================ */
+
+.wave use {
+    fill: currentColor;
+}
+
+main {
+    animation: fadeIn .4s ease both;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+
+}

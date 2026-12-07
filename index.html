@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bulungi Town | Café · Arcade · Soft Play, Lugogo</title>
+        <meta name="theme-color" content="#2158d6">
+        <link rel="icon" href="images/logo.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+        <script>try{if(!sessionStorage.getItem('btSplash'))document.documentElement.classList.add('splash-on')}catch(e){}</script>
+    </head>
+    <body data-page="home">
+        <!-- SPLASH SCREEN (first visit only) -->
+        <div class="splash">
+            <img src="images/logo.png" alt="Bulungi Town">
+            <p>CAFÉ · ARCADE · SOFT PLAY</p>
+        </div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+                <path id="wave-shape" d="M0 38C200 80 420 78 720 40S1220-6 1440 36V70H0z" />
+            </defs>
+        </svg>
+        <!-- TOP BAR -->
+        <header class="top">
+            <a class="logo" href="index.html">
+                <img src="images/logo.png" alt="Bulungi Town logo">
+                <b>Bulungi Town</b>
+            </a>
+            <a class="pill" href="tokens.html">🪙 <span id="balTop">0</span> tokens</a>
+        </header>
+        <main>
+            <!-- HERO: title and slogan -->
+            <section class="hero">
+                <div class="wrap">
+                    <div>
+                        <small>Lugogo, Kampala</small>
+                        <h1>Bulungi <em>Town</em></h1>
+                        <p>Play big, eat well, laugh loud. Arcade games, a café and a soft play for the little ones, all under one colourful roof.</p>
+                        <a class="btn y" href="#games">Explore the games</a>
+                        <a class="btn w" href="#bookings">Plan a party</a>
+                    </div>
+                    <div class="blobs">
+                        <img src="images/dream.jpg" alt="Dream Ball">
+                        <img src="images/claw.jpg" alt="Fun Claw">
+                        <img src="images/blaze.jpg" alt="Blazing Shooter">
+                    </div>
+                </div>
+                <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="color:#fff">
+                    <use href="#wave-shape" />
+                </svg>
+            </section>
+            <!-- OVERVIEW OF SERVICES -->
+            <section class="sec" id="services">
+                <div class="wrap">
+                    <div class="head">
+                        <h2>One town. Three ways to play.</h2>
+                        <p>Whether you came to win, to eat or to bring the kids, there is something here for everyone.</p>
+                    </div>
+                    <div class="cards">
+                        <div class="card svc">
+                            <span>🎮</span>
+                            <h3>Arcade games</h3>
+                            <p>Racing, shooters, sports and prize games for youth and kids. All run on tokens.</p>
+                        </div>
+                        <div class="card svc">
+                            <span>🍔</span>
+                            <h3>Café &amp; food</h3>
+                            <p>Burgers, wings, pasta, shakes and coffee. Order from the menu on your phone.</p>
+                        </div>
+                        <div class="card svc">
+                            <span>🧸</span>
+                            <h3>Kids soft play</h3>
+                            <p>A safe, supervised space where little ones climb, tumble and make friends.</p>
+                        </div>
+                    </div>
+                </div>
+                <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="color:#e6f0ff">
+                    <use href="#wave-shape" />
+                </svg>
+            </section>
+            <!-- GAMES -->
+            <section class="sec sky" id="games">
+                <div class="wrap">
+                    <div class="head">
+                        <h2>Load up. Play on.</h2>
+                        <p>Every game runs on token points. Buy a bundle, tap in and enjoy to your heart's content.</p>
+                        <p>
+                            <a class="btn y" href="tokens.html">See token packages</a>
+                        </p>
+                    </div>
+                    <div class="cards" id="glist"></div>
+                    <p style="text-align:center;margin-top:18px;font-size:.85rem">Token costs shown are sample values for this demo.</p>
+                </div>
+                <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="color:#fff3c9">
+                    <use href="#wave-shape" />
+                </svg>
+            </section>
+            <!-- FOOD & DRINKS -->
+            <section class="sec sunbg" id="food">
+                <div class="wrap split">
+                    <img src="images/pirate.jpg" alt="Family enjoying the arcade" loading="lazy">
+                    <div>
+                        <h2 style="color:#0a2463">Fuel up between rounds.</h2>
+                        <p>Grab a bite or make a feast of it. Our café serves hot food and cold drinks right beside the games.</p>
+                        <div class="chips">
+                            <span>🍔 Burgers</span><span>🍗 Wings</span><span>🍝 Pasta</span><span>🥤 Mojitos</span><span>☕ Coffee</span><span>🍰 Desserts</span>
+                        </div>
+                        <a class="btn b" href="restaurant.html">Open the menu</a>
+                    </div>
+                </div>
+                <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="color:#fff">
+                    <use href="#wave-shape" />
+                </svg>
+            </section>
+            <!-- KIDS SECTION -->
+            <section class="sec" id="kids">
+                <div class="wrap split">
+                    <div>
+                        <h2 style="color:#0a2463">A happy place for little players.</h2>
+                        <p>Our kids section is built for safe, active play while parents relax at the café nearby.</p>
+                        <div class="chips">
+                            <span>👀 Supervised</span><span>🛡️ Safe &amp; clean</span><span>🎂 Party friendly</span>
+                        </div>
+                        <p style="font-size:.85rem">Full soft play details and prices coming soon.</p>
+                    </div>
+                    <img src="images/panda.jpg" alt="Kids ride" loading="lazy">
+                </div>
+                <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="color:#e6f0ff">
+                    <use href="#wave-shape" />
+                </svg>
+            </section>
+            <!-- PARTY BOOKINGS -->
+            <section class="sec sky" id="bookings">
+                <div class="wrap">
+                    <div class="head">
+                        <h2>Make it a party.</h2>
+                        <p>Birthdays, school groups and family days. Tell us what you have in mind.</p>
+                    </div>
+                    <form class="f" id="bookf">
+                        <label class="full">Your name<input name="name" required></label>
+                        <label>Phone<input name="phone" type="tel" required></label>
+                        <label>Date<input name="date" type="date" required></label>
+                        <label>
+                            Time
+                            <select name="time">
+                                <option>10:00</option>
+                                <option>12:00</option>
+                                <option>14:00</option>
+                                <option>16:00</option>
+                            </select>
+                        </label>
+                        <label>Guests<input name="guests" type="number" min="5" max="100" value="15" required></label>
+                        <label class="full">
+                            Package
+                            <select name="pack">
+                                <option>Basic</option>
+                                <option>Fun</option>
+                                <option>Ultimate</option>
+                            </select>
+                        </label>
+                        <button class="btn y full">Request booking</button>
+                    </form>
+                </div>
+                <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="color:#0a2463">
+                    <use href="#wave-shape" />
+                </svg>
+            </section>
+            <!-- PAYMENTS -->
+            <section class="sec navy" id="payments">
+                <div class="wrap">
+                    <div class="head">
+                        <h2>Easy ways to pay.</h2>
+                        <p>Pay for tokens, food and parties the way that suits you.</p>
+                    </div>
+                    <div class="pay">
+                        <div>
+                            <b>📱</b>MTN Mobile Money
+                        </div>
+                        <div>
+                            <b>📲</b>Airtel Money
+                        </div>
+                        <div>
+                            <b>💳</b>Card
+                        </div>
+                        <div>
+                            <b>💵</b>Cash
+                        </div>
+                    </div>
+                    <p style="text-align:center;margin-top:18px;font-size:.85rem;opacity:.8">Payment methods are placeholders until confirmed.</p>
+                </div>
+            </section>
+        </main>
+        <!-- FOOTER: location and contacts -->
+        <footer class="foot">
+            <div class="wrap">
+                <div class="fg" id="contact">
+                    <div>
+                        <img src="images/logo.png" alt="Bulungi Town">
+                        <p>Café · Arcade · Soft Play. Big games, good food and a safe play space for the little ones.</p>
+                    </div>
+                    <div>
+                        <h3>Find us</h3>
+                        <p>📍 Lugogo, Kampala, Uganda</p>
+                        <p>🕒 Open daily (hours to be confirmed)</p>
+                    </div>
+                    <div>
+                        <h3>Contact</h3>
+                        <p>📞 +256 7XX XXX XXX</p>
+                        <a href="https://wa.me/256700000000">💬 WhatsApp us</a>
+                        <p>✉ hello@bulungitown.com</p>
+                    </div>
+                    <div>
+                        <h3>Explore</h3>
+                        <a href="index.html">Home</a>
+                        <a href="tokens.html">Tokens</a>
+                        <a href="restaurant.html">Restaurant</a>
+                        <a href="index.html#bookings">Book a party</a>
+                    </div>
+                </div>
+                <p class="copy">© 2026 Bulungi Town</p>
+            </div>
+        </footer>
+        <!-- GLASS BOTTOM NAVIGATION -->
+        <nav class="nav">
+            <i></i>
+            <a href="index.html" data-p="home" class="on">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 11l9-8 9 8M5 10v10h14V10" />
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="tokens.html" data-p="tokens">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 010 3.4h-3a1.7 1.7 0 000 3.4h4" />
+                </svg>
+                <span>Tokens</span>
+            </a>
+            <a href="restaurant.html" data-p="restaurant">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3v8a2 2 0 002 2v8M10 3v8M8 3v8M17 21V3c-2 2-3 5-3 8h3" />
+                </svg>
+                <span>Restaurant</span>
+            </a>
+        </nav>
+        <!-- POP-UP WINDOWS (filled in by js/app.js) -->
+        <div class="modal" id="modal">
+            <div class="mb" id="mb"></div>
+        </div>
+        <div class="toast" id="toast"></div>
+        <script src="js/app.js"></script>
+    </body>
+</html>

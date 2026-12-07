@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Restaurant | Bulungi Town</title>
+        <meta name="theme-color" content="#ffc93c">
+        <link rel="icon" href="images/logo.png">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&amp;family=Nunito:wght@400;700;800&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/style.css">
+        <script>try{if(!sessionStorage.getItem('btSplash'))document.documentElement.classList.add('splash-on')}catch(e){}</script>
+    </head>
+    <body data-page="restaurant">
+        <!-- SPLASH SCREEN (first visit only) -->
+        <div class="splash">
+            <img src="images/logo.png" alt="Bulungi Town">
+            <p>CAFÉ · ARCADE · SOFT PLAY</p>
+        </div>
+        <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+            <defs>
+                <path id="wave-shape" d="M0 38C200 80 420 78 720 40S1220-6 1440 36V70H0z" />
+            </defs>
+        </svg>
+        <!-- TOP BAR -->
+        <header class="top">
+            <a class="logo" href="index.html">
+                <img src="images/logo.png" alt="Bulungi Town logo">
+                <b>Bulungi Town</b>
+            </a>
+            <a class="pill" href="tokens.html">🪙 <span id="balTop">0</span> tokens</a>
+        </header>
+        <main>
+            <!-- PAGE HEADER -->
+            <section class="page" style="background:var(--sun);color:var(--navy)">
+                <div class="wrap">
+                    <h1>Good food. Great game plan.</h1>
+                    <p>Order from your seat and we will bring it over.</p>
+                    <div class="search" style="margin-top:14px">
+                        <input id="sq" type="search" placeholder="What are you craving?">
+                    </div>
+                </div>
+                <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="color:#e6f0ff">
+                    <use href="#wave-shape" />
+                </svg>
+            </section>
+            <!-- MENU -->
+            <section class="sec sky" id="menu">
+                <div class="wrap">
+                    <div class="cats" id="cats"></div>
+                    <div class="cards" id="items" style="grid-template-columns:repeat(auto-fill,minmax(300px,1fr))"></div>
+                </div>
+                <svg class="wave" viewBox="0 0 1440 70" preserveAspectRatio="none" style="color:#0a2463">
+                    <use href="#wave-shape" />
+                </svg>
+            </section>
+        </main>
+        <!-- FOOTER: location and contacts -->
+        <footer class="foot">
+            <div class="wrap">
+                <div class="fg" id="contact">
+                    <div>
+                        <img src="images/logo.png" alt="Bulungi Town">
+                        <p>Café · Arcade · Soft Play. Big games, good food and a safe play space for the little ones.</p>
+                    </div>
+                    <div>
+                        <h3>Find us</h3>
+                        <p>📍 Lugogo, Kampala, Uganda</p>
+                        <p>🕒 Open daily (hours to be confirmed)</p>
+                    </div>
+                    <div>
+                        <h3>Contact</h3>
+                        <p>📞 +256 7XX XXX XXX</p>
+                        <a href="https://wa.me/256700000000">💬 WhatsApp us</a>
+                        <p>✉ hello@bulungitown.com</p>
+                    </div>
+                    <div>
+                        <h3>Explore</h3>
+                        <a href="index.html">Home</a>
+                        <a href="tokens.html">Tokens</a>
+                        <a href="restaurant.html">Restaurant</a>
+                        <a href="index.html#bookings">Book a party</a>
+                    </div>
+                </div>
+                <p class="copy">© 2026 Bulungi Town</p>
+            </div>
+        </footer>
+        <!-- GLASS BOTTOM NAVIGATION -->
+        <nav class="nav">
+            <i></i>
+            <a href="index.html" data-p="home">
+                <svg viewBox="0 0 24 24">
+                    <path d="M3 11l9-8 9 8M5 10v10h14V10" />
+                </svg>
+                <span>Home</span>
+            </a>
+            <a href="tokens.html" data-p="tokens">
+                <svg viewBox="0 0 24 24">
+                    <circle cx="12" cy="12" r="9" />
+                    <path d="M12 7v10M9.5 9.5h4a1.7 1.7 0 010 3.4h-3a1.7 1.7 0 000 3.4h4" />
+                </svg>
+                <span>Tokens</span>
+            </a>
+            <a href="restaurant.html" data-p="restaurant" class="on">
+                <svg viewBox="0 0 24 24">
+                    <path d="M6 3v8a2 2 0 002 2v8M10 3v8M8 3v8M17 21V3c-2 2-3 5-3 8h3" />
+                </svg>
+                <span>Restaurant</span>
+            </a>
+        </nav>
+        <!-- POP-UP WINDOWS (filled in by js/app.js) -->
+        <div class="modal" id="modal">
+            <div class="mb" id="mb"></div>
+        </div>
+        <div class="toast" id="toast"></div>
+        <!-- FLOATING CART BUTTON -->
+        <button class="cart" id="cartb"></button>
+        <script src="js/app.js"></script>
+    </body>
+</html>
